@@ -7,13 +7,13 @@ const WEEKLY_STORAGE_KEY = "lesson_bell_weekly_lessons"
 const TEACHER_CLASSES_STORAGE_KEY = "lesson_bell_teacher_classes"
 
 
-
+// Saves updated timetable lessons
 export function saveWeeklyLessons(weeklyLessons){
   localStorage.setItem(WEEKLY_STORAGE_KEY,JSON.stringify(weeklyLessons))
 
 
 }
-
+// Retrieves timetable lesson
 export function getWeeklyLessons(){
 
   const savedWeeklyLessons = localStorage.getItem(WEEKLY_STORAGE_KEY)
@@ -45,6 +45,7 @@ export function getTeacherProfile() {
   }
 }
 
+// Saves updated class names
 export function saveTeacherClasses(teacherClasses) {
   localStorage.setItem(
     TEACHER_CLASSES_STORAGE_KEY,
@@ -52,6 +53,7 @@ export function saveTeacherClasses(teacherClasses) {
   );
 }
 
+	// Retrieves saved class names
 export function getTeacherClasses() {
   const savedTeacherClasses = localStorage.getItem(
     TEACHER_CLASSES_STORAGE_KEY,

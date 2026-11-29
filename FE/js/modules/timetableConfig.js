@@ -12,7 +12,6 @@ import { updateDailyCountLesson, updateDropdownAppearance } from "../utils.js";
 import { closeTimetableConfigurationModal } from "./lessonModal.js";
 import { refreshTimetableViews } from "./timeTable.js";
 
-
 export function initializeTimetableConfiguration() {
   const weekdayNavigation = document.getElementById("weekdayNavigation");
   const selectedDayHeading = document.getElementById("selectedDayHeading");
@@ -28,6 +27,246 @@ export function initializeTimetableConfiguration() {
   const leaveWithoutSavingBtn = document.getElementById(
     "leaveWithoutSavingBtn",
   );
+
+  const manageClassesBtn = document.getElementById("manageClassesBtn");
+  const closeClassManagementBtn = document.getElementById(
+    "closeClassManagementBtn",
+  );
+  const classManagementPanel = document.getElementById("classManagementPanel");
+
+  const savedClassesContainer = document.getElementById(
+    "savedClassesContainer",
+  );
+
+  const renameClassPanel = document.getElementById("renameClassPanel");
+  const renameClassInput = document.getElementById("renameClassInput");
+  const renameClassFeedback = document.getElementById("renameClassFeedback");
+  const cancelRenameClassBtn = document.getElementById("cancelRenameClassBtn");
+  const saveRenamedClassBtn = document.getElementById("saveRenamedClassBtn");
+
+  let selectedClassToRename = null;
+
+  if (savedClassesContainer) {
+    savedClassesContainer.addEventListener("click", (event) => {
+      // Handle Rename button first
+      const clickedRenameBtn = event.target.closest(".rename-class-btn");
+
+      if (clickedRenameBtn) {
+        selectedClassToRename = clickedRenameBtn.dataset.className;
+
+        renameClassInput.value = selectedClassToRename;
+
+        renameClassPanel.classList.remove("hidden");
+
+        renameClassInput.focus();
+
+        return;
+      }
+
+      // Handle three-dot action button
+      const clickedButton = event.target.closest("button[data-class-name]");
+
+      if (!clickedButton) return;
+
+      const actionWrapper = clickedButton.parentElement;
+
+      const menu = actionWrapper.querySelector(".class-action-menu");
+
+      if (!menu) return;
+
+      menu.classList.toggle("hidden");
+    });
+  }
+
+  if (saveRenamedClassBtn) {
+    saveRenamedClassBtn.addEventListener("click", () => {
+      if (!selectedClassToRename) return;
+
+      const newClassGrade = renameClassInput.value.trim();
+
+      // Validate empty input
+      if (!newClassGrade) {
+        renameClassFeedback.textContent = "Enter a class name";
+        renameClassFeedback.classList.remove("hidden");
+        renameClassInput.classList.add("border-red-500");
+        return;
+      }
+
+      const classesArr = getTeacherClasses();
+
+      // Prevent duplicate class names
+      const isDuplicate = classesArr.some((classGrade) => {
+        const currentClass = classGrade.toLowerCase();
+
+        return (
+          currentClass === newClassGrade.toLowerCase() &&
+          currentClass !== selectedClassToRename.toLowerCase()
+        );
+      });
+
+      if (isDuplicate) {
+        renameClassFeedback.textContent = "This class name already exists";
+        renameClassFeedback.classList.remove("hidden");
+        renameClassInput.classList.add("border-red-500");
+        return;
+      }
+
+      // Find the original class
+      const classIndex = classesArr.findIndex((classGrade) => {
+        return classGrade.toLowerCase() === selectedClassToRename.toLowerCase();
+      });
+
+      if (classIndex === -1) {
+        renameClassFeedback.textContent =
+          "The original class could not be found";
+        renameClassFeedback.classList.remove("hidden");
+        return;
+      }
+
+      // Skip unchanged names
+      if (classesArr[classIndex] === newClassGrade) {
+        renameClassFeedback.textContent = "Enter a different class name";
+        renameClassFeedback.classList.remove("hidden");
+        return;
+      }
+
+      // Preserve unsaved selections on the current day
+      captureCurrentDayAssignment();
+
+      // Update the teacher's class list
+      classesArr[classIndex] = newClassGrade;
+      saveTeacherClasses(classesArr);
+
+      // Update and save all matching weekly lessons
+      const weeklyLessonsArr = getWeeklyLessons();
+
+      const updatedWeeklyLessons = weeklyLessonsArr.map((lesson) => {
+        if (
+          lesson.class?.toLowerCase() === selectedClassToRename.toLowerCase()
+        ) {
+          return {
+            ...lesson,
+            class: newClassGrade,
+          };
+        }
+
+        return lesson;
+      });
+
+      saveWeeklyLessons(updatedWeeklyLessons);
+
+      // Synchronise in-memory daily assignments
+      Object.keys(dailyAssignments).forEach((day) => {
+        Object.keys(dailyAssignments[day]).forEach((periodId) => {
+          if (
+            dailyAssignments[day][periodId]?.toLowerCase() ===
+            selectedClassToRename.toLowerCase()
+          ) {
+            dailyAssignments[day][periodId] = newClassGrade;
+          }
+        });
+      });
+
+      // Recalculate unsaved day status AFTER saving
+      Object.keys(dailyAssignments).forEach((day) => {
+        updateUnsavedDayStatus(day);
+      });
+
+      // 10. Refresh the interface
+      renderSavedClasses();
+      renderDailyPeriods();
+      loadSelectedDayAssignment();
+      refreshTimetableViews();
+
+      // 11. Reset the rename form
+      renameClassFeedback.classList.add("hidden");
+      renameClassInput.classList.remove("border-red-500");
+      renameClassPanel.classList.add("hidden");
+
+      selectedClassToRename = null;
+      renameClassInput.value = "";
+
+      console.log("Class renamed successfully:", newClassGrade);
+    });
+  }
+
+  if (manageClassesBtn) {
+    manageClassesBtn.addEventListener("click", () => {
+      renderSavedClasses();
+      classManagementPanel.classList.remove("hidden");
+    });
+  }
+
+  if (closeClassManagementBtn) {
+    closeClassManagementBtn.addEventListener("click", () => {
+      classManagementPanel.classList.add("hidden");
+    });
+  }
+
+  function renderSavedClasses() {
+    const classesArr = getTeacherClasses();
+
+    if (!savedClassesContainer) return;
+    savedClassesContainer.replaceChildren();
+
+    if (classesArr.length === 0) {
+      const emptyMsg = document.createElement("p");
+
+      emptyMsg.textContent = "No classes created yet.";
+      emptyMsg.className = "py-4 text-center text-sm text-gray-500";
+
+      savedClassesContainer.appendChild(emptyMsg);
+      return;
+    }
+
+    classesArr.forEach((classGrade) => {
+      const wrapper = document.createElement("div");
+      wrapper.className =
+        "flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3";
+
+      const classEl = document.createElement("p");
+      classEl.className = "text-sm text-gray-700";
+
+      classEl.textContent = classGrade;
+
+      const actionWrapper = document.createElement("div");
+      actionWrapper.className = "relative";
+
+      const actionBtn = document.createElement("button");
+      actionBtn.type = "button";
+      actionBtn.className =
+        "rounded-lg px-3 py-1 text-xl font-bold text-gray-500 hover:bg-gray-200 hover:text-gray-900";
+      actionBtn.textContent = "⋮";
+
+      // when JS runs, it will create a custom attribute "data-class-name", after converting camelCase "className" to "kebab-case" data-class-name
+      actionBtn.dataset.className = classGrade;
+      actionBtn.setAttribute("aria-label", `action for ${classGrade}`);
+
+      const menu = document.createElement("div");
+      menu.className =
+        "class-action-menu rounded hidden absolute right-0 top-full z-20 mt-2 w-36 border border-gray-200 bg-white p-1 shadow-lg";
+
+      const renameClassBtn = document.createElement("button");
+      renameClassBtn.type = "button";
+
+      renameClassBtn.className =
+        "rename-class-btn flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100";
+
+      renameClassBtn.dataset.className = classGrade;
+
+      renameClassBtn.innerHTML = `<i class="fa-solid fa-pencil"></i>
+      <span>Rename class</span>
+      `;
+
+      menu.appendChild(renameClassBtn);
+
+      actionWrapper.append(actionBtn, menu);
+
+      wrapper.append(classEl, actionWrapper);
+
+      savedClassesContainer.appendChild(wrapper);
+    });
+  }
 
   if (backToDashboardBtn) {
     backToDashboardBtn.addEventListener("click", () => {
@@ -489,7 +728,7 @@ export function renderDailyPeriods() {
 
     defaultOption.value = "";
     defaultOption.textContent = "Select or clear class";
-   
+
     defaultOption.selected = true;
 
     periodMeta.append(periodEl, timeEl);
@@ -510,6 +749,7 @@ export function renderDailyPeriods() {
     lastOptionEl.value = "add-new-class";
     lastOptionEl.textContent = "+ Add New Class";
 
+  
     classSelect.appendChild(lastOptionEl);
 
     if (period.breakFor) {
