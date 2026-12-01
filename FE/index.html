@@ -136,8 +136,8 @@
                   Christian Religious Studies (CRS)
                 </option>
                 <option value="Civic Education">Civic Education</option>
-                <option value="Computer Studies / Digital Technologies">
-                  Computer Studies / Digital Technologies
+                <option value="Digital Technologies">
+                 Digital Technologies
                 </option>
                 <option value="English Language">English Language</option>
                 <option value="French">French</option>
@@ -531,6 +531,51 @@
                       >
                         Save Changes
                       </button>
+                    </div>
+                  </div>
+
+                  <!-- Delete Class Confirmation Modal -->
+                  <div
+                    id="deleteClassModal"
+                    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="deleteClassTitle"
+                  >
+                    <div
+                      class="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl space-y-4"
+                    >
+                      <p class="text-sm sm:text-lg text-gray-700">
+                        Are you sure you want to delete
+                        <strong
+                          id="deleteClassName"
+                          class="text-gray-800"
+                        ></strong
+                        >?
+                      </p>
+
+                      <p class="text-xs sm:text-sm text-gray-600">
+                        All timetable assignments associated with this class
+                        will also be removed. This action cannot be undone.
+                      </p>
+
+                      <div class="flex gap-2">
+                        <button
+                          type="button"
+                          id="cancelDeleteClassBtn"
+                          class="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100"
+                        >
+                          Cancel
+                        </button>
+
+                        <button
+                          type="button"
+                          id="confirmDeleteClassBtn"
+                          class="flex-1 rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700"
+                        >
+                          Delete Class
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>

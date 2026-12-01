@@ -43,38 +43,122 @@ export function initializeTimetableConfiguration() {
   const renameClassFeedback = document.getElementById("renameClassFeedback");
   const cancelRenameClassBtn = document.getElementById("cancelRenameClassBtn");
   const saveRenamedClassBtn = document.getElementById("saveRenamedClassBtn");
+  const deleteClassModal = document.getElementById("deleteClassModal");
+  const deleteClassName = document.getElementById("deleteClassName");
+  const cancelDeleteClassBtn = document.getElementById("cancelDeleteClassBtn");
+  const confirmDeleteClassBtn = document.getElementById(
+    "confirmDeleteClassBtn",
+  );
 
   let selectedClassToRename = null;
+  let selectedClassToDelete = null;
 
   if (savedClassesContainer) {
     savedClassesContainer.addEventListener("click", (event) => {
+      const clickedDeleteBtn = event.target.closest(".delete-class-btn");
+      if (clickedDeleteBtn) {
+        selectedClassToDelete = clickedDeleteBtn.dataset.className;
+
+        // Close the three-dot menu
+        const actionMenu = clickedDeleteBtn.closest(".class-action-menu");
+
+        if (actionMenu) {
+          actionMenu.classList.add("hidden");
+        }
+
+        deleteClassName.textContent = selectedClassToDelete;
+
+        deleteClassModal.classList.remove("hidden");
+
+        return;
+      }
       // Handle Rename button first
       const clickedRenameBtn = event.target.closest(".rename-class-btn");
-
       if (clickedRenameBtn) {
         selectedClassToRename = clickedRenameBtn.dataset.className;
 
         renameClassInput.value = selectedClassToRename;
-
         renameClassPanel.classList.remove("hidden");
-
         renameClassInput.focus();
 
         return;
       }
-
       // Handle three-dot action button
       const clickedButton = event.target.closest("button[data-class-name]");
-
       if (!clickedButton) return;
 
       const actionWrapper = clickedButton.parentElement;
 
       const menu = actionWrapper.querySelector(".class-action-menu");
-
       if (!menu) return;
 
       menu.classList.toggle("hidden");
+    });
+  }
+
+  if (confirmDeleteClassBtn) {
+    confirmDeleteClassBtn.addEventListener("click", () => {
+      if (!selectedClassToDelete) return;
+
+      const classToDelete = selectedClassToDelete;
+
+      captureCurrentDayAssignment();
+
+      const classesArr = getTeacherClasses();
+
+      const updatedClassesArr = classesArr.filter((classGrade) => {
+        return classGrade.toLowerCase() !== classToDelete.toLowerCase();
+      });
+
+      const weeklyLessonsArr = getWeeklyLessons();
+
+      const lessonsToDeleteArr = weeklyLessonsArr.filter((lesson) => {
+        return lesson.class?.toLowerCase() === classToDelete.toLowerCase();
+      });
+
+      const updatedWeeklyLessonsArr = weeklyLessonsArr.filter((lesson) => {
+        return lesson.class?.toLowerCase() !== classToDelete.toLowerCase();
+      });
+
+      saveTeacherClasses(updatedClassesArr);
+
+      saveWeeklyLessons(updatedWeeklyLessonsArr);
+
+      Object.keys(dailyAssignments).forEach((day) => {
+        Object.keys(dailyAssignments[day]).forEach((periodId) => {
+          if (
+            dailyAssignments[day][periodId]?.toLowerCase() ===
+            classToDelete.toLowerCase()
+          ) {
+            delete dailyAssignments[day][periodId];
+          }
+        });
+
+        updateUnsavedDayStatus(day);
+      });
+
+      // Refresh the interface
+      renderSavedClasses();
+      renderDailyPeriods();
+      loadSelectedDayAssignment();
+      refreshTimetableViews();
+
+      // Close confirmation modal
+      deleteClassModal.classList.add("hidden");
+
+      selectedClassToDelete = null;
+
+      console.log("Saved classes:", getTeacherClasses());
+      console.log("Saved weekly lessons:", getWeeklyLessons());
+      console.log("Daily assignments:", dailyAssignments);
+      console.log("Unsaved days:", [...unsavedDays]);
+    });
+  }
+
+  if (cancelDeleteClassBtn) {
+    cancelDeleteClassBtn.addEventListener("click", () => {
+      deleteClassModal.classList.add("hidden");
+      selectedClassToDelete = null;
     });
   }
 
@@ -248,17 +332,23 @@ export function initializeTimetableConfiguration() {
 
       const renameClassBtn = document.createElement("button");
       renameClassBtn.type = "button";
-
       renameClassBtn.className =
-        "rename-class-btn flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100";
-
+        "rename-class-btn flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-100";
       renameClassBtn.dataset.className = classGrade;
-
       renameClassBtn.innerHTML = `<i class="fa-solid fa-pencil"></i>
       <span>Rename class</span>
       `;
 
-      menu.appendChild(renameClassBtn);
+      const deleteClassBtn = document.createElement("button");
+      deleteClassBtn.type = "button";
+      deleteClassBtn.className =
+        "delete-class-btn flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-red-600 hover:bg-red-50";
+      deleteClassBtn.dataset.className = classGrade;
+      deleteClassBtn.innerHTML = `<i class="fa-solid fa-trash"></i>
+      <span>Delete class</span>
+      `;
+
+      menu.append(renameClassBtn, deleteClassBtn);
 
       actionWrapper.append(actionBtn, menu);
 
@@ -749,7 +839,6 @@ export function renderDailyPeriods() {
     lastOptionEl.value = "add-new-class";
     lastOptionEl.textContent = "+ Add New Class";
 
-  
     classSelect.appendChild(lastOptionEl);
 
     if (period.breakFor) {
