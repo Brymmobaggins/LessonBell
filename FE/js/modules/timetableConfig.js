@@ -72,10 +72,18 @@ export function initializeTimetableConfiguration() {
 
         return;
       }
+
       // Handle Rename button first
       const clickedRenameBtn = event.target.closest(".rename-class-btn");
       if (clickedRenameBtn) {
         selectedClassToRename = clickedRenameBtn.dataset.className;
+
+        // Close the three-dot menu
+        const actionMenu = clickedRenameBtn.closest(".class-action-menu");
+
+        if (actionMenu) {
+          actionMenu.classList.add("hidden");
+        }
 
         renameClassInput.value = selectedClassToRename;
         renameClassPanel.classList.remove("hidden");
@@ -83,16 +91,32 @@ export function initializeTimetableConfiguration() {
 
         return;
       }
+
       // Handle three-dot action button
       const clickedButton = event.target.closest("button[data-class-name]");
       if (!clickedButton) return;
 
       const actionWrapper = clickedButton.parentElement;
 
-      const menu = actionWrapper.querySelector(".class-action-menu");
+      const menu =
+        clickedButton.parentElement.querySelector(".class-action-menu");
+
       if (!menu) return;
 
-      menu.classList.toggle("hidden");
+      // Check whether this menu is already open
+      const isMenuOpen = !menu.classList.contains("hidden");
+
+      // Close all class action menus
+      savedClassesContainer
+        .querySelectorAll(".class-action-menu")
+        .forEach((actionMenu) => {
+          actionMenu.classList.add("hidden");
+        });
+
+      // Open the selected menu only if it was previously closed
+      if (!isMenuOpen) {
+        menu.classList.remove("hidden");
+      }
     });
   }
 
@@ -152,6 +176,20 @@ export function initializeTimetableConfiguration() {
       console.log("Saved weekly lessons:", getWeeklyLessons());
       console.log("Daily assignments:", dailyAssignments);
       console.log("Unsaved days:", [...unsavedDays]);
+    });
+  }
+  if (cancelRenameClassBtn) {
+    cancelRenameClassBtn.addEventListener("click", () => {
+      renameClassPanel.classList.add("hidden");
+
+      selectedClassToRename = null;
+
+      renameClassInput.value = "";
+
+      renameClassFeedback.textContent = "";
+      renameClassFeedback.classList.add("hidden");
+
+      renameClassInput.classList.remove("border-red-500");
     });
   }
 
@@ -287,6 +325,20 @@ export function initializeTimetableConfiguration() {
     });
   }
 
+  // everry click on the page trigger a function
+  document.addEventListener("click", (event) => {
+    if (
+      event.target.closest(".class-action-menu") ||
+      event.target.closest(".class-action-trigger")
+    ) {
+      return;
+    }
+
+    document.querySelectorAll(".class-action-menu").forEach((menu) => {
+      menu.classList.add("hidden");
+    });
+  });
+
   function renderSavedClasses() {
     const classesArr = getTeacherClasses();
 
@@ -321,6 +373,7 @@ export function initializeTimetableConfiguration() {
       actionBtn.className =
         "rounded-lg px-3 py-1 text-xl font-bold text-gray-500 hover:bg-gray-200 hover:text-gray-900";
       actionBtn.textContent = "⋮";
+      actionBtn.classList.add("class-action-trigger");
 
       // when JS runs, it will create a custom attribute "data-class-name", after converting camelCase "className" to "kebab-case" data-class-name
       actionBtn.dataset.className = classGrade;

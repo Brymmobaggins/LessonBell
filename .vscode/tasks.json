@@ -10,9 +10,7 @@
       },
       "isBackground": true,
       "problemMatcher": [],
-      "runOptions": {
-        "runOn": "folderOpen"
-      }
+      
     }
   ]
 }
