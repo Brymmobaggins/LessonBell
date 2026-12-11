@@ -742,8 +742,6 @@ export function initializeTimetableConfiguration() {
 
       newClassInput.classList.remove("border-red-500");
 
-      console.log("Saved classes:", getTeacherClasses());
-      console.log("Unsaved weekdays:", [...unsavedDays]);
     });
   }
 
@@ -870,7 +868,7 @@ export function renderDailyPeriods() {
     const defaultOption = document.createElement("option");
 
     defaultOption.value = "";
-    defaultOption.textContent = "Select or clear class";
+    defaultOption.textContent = "Select or create class";
 
     defaultOption.selected = true;
 
@@ -890,7 +888,7 @@ export function renderDailyPeriods() {
 
     const lastOptionEl = document.createElement("option");
     lastOptionEl.value = "add-new-class";
-    lastOptionEl.textContent = "+ Add New Class";
+    lastOptionEl.textContent = "+ Add new class";
 
     classSelect.appendChild(lastOptionEl);
 

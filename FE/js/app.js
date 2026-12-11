@@ -9,6 +9,10 @@ import { initializeDashboard } from "./modules/dashboard.js";
 import { initializeMobileTimetable } from "./modules/mobileTimetable.js";
 import { initializeTimetableConfiguration } from "./modules/timetableConfig.js";
 
+import { getNotificationPermission } from "./modules/lessonReminder.js";
+
+console.log("Notification supported:", getNotificationPermission());
+
 showScreen("splashScreen");
 initializeSplashScreen();
 

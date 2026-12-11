@@ -41,9 +41,9 @@ export function displayTeacherDashboard() {
   teacherName.textContent = `Hi, ${teacherProfile.name.toUpperCase()}`;
   schoolName.textContent = teacherProfile.school;
 
-  teacherSubject.textContent = teacherProfile.subject
-    // ? `${teacherProfile.subject} Teacher`
-    // : "Teacher";
+  teacherSubject.textContent = teacherProfile.subject;
+  // ? `${teacherProfile.subject} Teacher`
+  // : "Teacher";
 
   currentDate.textContent = new Date().toLocaleDateString("en-NG", {
     weekday: "long",
@@ -52,7 +52,7 @@ export function displayTeacherDashboard() {
     year: "numeric",
   });
 
-  renderDashboardStats();  
+  renderDashboardStats();
 
   renderNextLesson();
 
@@ -248,3 +248,4 @@ document.addEventListener("screenchange", (event) => {
     stopDashboardUpdates();
   }
 });
+

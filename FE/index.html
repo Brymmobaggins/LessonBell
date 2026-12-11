@@ -239,6 +239,11 @@
                 ></strong>
               </p>
             </div>
+            <div class="">
+              <button type="button" class="text-gray-600 text-sm px-2 py-3 border border-gray-100" id="testNotificationBtn">
+               Enable Notification
+              </button>
+            </div>
           </header>
 
           <!-- Current Date -->
@@ -317,7 +322,7 @@
           <!-- Header -->
           <header class="flex items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-semibold">My Timetable</h1>
+              <h1 class="text-2xl text-gray-800 font-semibold">Timetable</h1>
 
               <p class="mt-1 text-xs sm:text-sm text-gray-600">
                 Manage your weekly teaching schedule.
@@ -344,12 +349,12 @@
               <span aria-hidden="true">
                 <img
                   src="./assests/emtytState-img.png"
-                  alt="empty "
+                  alt="empty"
                   class="w-26 h-36"
                 />
               </span>
 
-              <h2 class="mt-2 text-lg font-semibold">
+              <h2 class="mt-2 text-lg font-medium">
                 Your timetable is empty
               </h2>
 
@@ -373,12 +378,12 @@
               <table
                 class="w-full min-w-[1410px] table-fixed border-collapse text-xs sm:text-sm"
               >
-                <thead id="weeklyTimetableHeader" class=""></thead>
+                <thead id="weeklyTimetableHeader"></thead>
                 <tbody id="weeklyTimetableBody"></tbody>
               </table>
             </div>
-            <!-- mobile view -->
 
+            <!-- mobile view -->
             <div id="mobileTimetableView" class="md:hidden p-4">
               <!-- Day selector -->
               <div class="mb-5">
@@ -559,7 +564,7 @@
                           id="deleteClassName"
                           class="text-gray-800"
                         ></strong
-                        >?
+                        > ?
                       </p>
 
                       <p class="text-xs sm:text-sm text-gray-600">
@@ -745,7 +750,7 @@
                     <i class="fa-solid fa-triangle-exclamation"></i>
                   </div> -->
 
-                  <h2 class="text-lg text-center font-bold text-gray-800">
+                  <h2 class="text-lg text-center font-medium text-gray-800">
                     Unsaved Changes
                   </h2>
 
@@ -760,7 +765,7 @@
                       id="stayOnTimetableBtn"
                       class="flex-1 rounded-lg border border-gray-200 px-2 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
                     >
-                      Stay Here
+                      Stay here
                     </button>
 
                     <button
@@ -768,7 +773,7 @@
                       id="leaveWithoutSavingBtn"
                       class="flex-1 rounded-lg bg-gray-800 px-2 py-3 text-sm font-semibold text-white hover:bg-gray-700 cursor-pointer"
                     >
-                      Leave Anyway
+                      Leave anyway
                     </button>
                   </div>
                 </div>

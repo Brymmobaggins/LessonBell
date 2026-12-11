@@ -3,28 +3,24 @@
 // function get save teacher info and anothe to retrives it
 
 const TEACHER_STORAGE_KEY = "lesson_bell_teacher_profile";
-const WEEKLY_STORAGE_KEY = "lesson_bell_weekly_lessons"
-const TEACHER_CLASSES_STORAGE_KEY = "lesson_bell_teacher_classes"
-
+const WEEKLY_STORAGE_KEY = "lesson_bell_weekly_lessons";
+const TEACHER_CLASSES_STORAGE_KEY = "lesson_bell_teacher_classes";
 
 // Saves updated timetable lessons
-export function saveWeeklyLessons(weeklyLessons){
-  localStorage.setItem(WEEKLY_STORAGE_KEY,JSON.stringify(weeklyLessons))
-
-
+export function saveWeeklyLessons(weeklyLessons) {
+  localStorage.setItem(WEEKLY_STORAGE_KEY, JSON.stringify(weeklyLessons));
 }
 // Retrieves timetable lesson
-export function getWeeklyLessons(){
+export function getWeeklyLessons() {
+  const savedWeeklyLessons = localStorage.getItem(WEEKLY_STORAGE_KEY);
 
-  const savedWeeklyLessons = localStorage.getItem(WEEKLY_STORAGE_KEY)
-
-  if(!savedWeeklyLessons){
-    return []
+  if (!savedWeeklyLessons) {
+    return [];
   }
-  try{
-    return JSON.parse(savedWeeklyLessons)
-  }catch(error){
-    return []
+  try {
+    return JSON.parse(savedWeeklyLessons);
+  } catch (error) {
+    return [];
   }
 }
 
@@ -53,11 +49,9 @@ export function saveTeacherClasses(teacherClasses) {
   );
 }
 
-	// Retrieves saved class names
+// Retrieves saved class names
 export function getTeacherClasses() {
-  const savedTeacherClasses = localStorage.getItem(
-    TEACHER_CLASSES_STORAGE_KEY,
-  );
+  const savedTeacherClasses = localStorage.getItem(TEACHER_CLASSES_STORAGE_KEY);
 
   if (!savedTeacherClasses) {
     return [];
