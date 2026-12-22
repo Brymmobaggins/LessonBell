@@ -10,6 +10,7 @@ import { initializeMobileTimetable } from "./modules/mobileTimetable.js";
 import { initializeTimetableConfiguration } from "./modules/timetableConfig.js";
 
 import { getNotificationPermission } from "./modules/lessonReminder.js";
+import { checkLessonReminders } from "./modules/lessonReminder.js";
 
 console.log("Notification supported:", getNotificationPermission());
 
@@ -26,3 +27,5 @@ initializeDashboard();
 initializeMobileTimetable();
 
 initializeTimetableConfiguration()
+
+checkLessonReminders();

@@ -1,5 +1,10 @@
 /** @format */
 
+import { getWeeklyLessons } from "../services/storage.js";
+import { convertTimeToMinutes } from "../utils.js";
+
+const sentReminders = new Set();
+
 export function isNotificationSupported() {
   return "Notification" in window;
 }
@@ -55,11 +60,47 @@ testNotificationBtn.addEventListener("click", async () => {
   if (permission === "granted") {
     showNotification(
       "LessonBell",
-      "Your Mathematics lesson starts in 5 minutes.",
+      "Notifications are working! You'll receive reminders before your scheduled lessons while LessonBell's reminder checker is running",
     );
   }
 });
 
-export function checkLessonReminders(){
+export function checkLessonReminders() {
+  const weeklyLessonsArr = getWeeklyLessons();
 
+  const now = new Date();
+
+  // const currentDay = now.toLocaleDateString("en-us", {
+  //   weekday: "long",
+  // });
+
+  const currentDay = "Monday";
+
+  // const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  // const currentDay = "Monday";
+  const currentMinutes = convertTimeToMinutes("07:55 AM");
+
+  const todayLessonsArr = weeklyLessonsArr.filter((lesson) => {
+    return lesson.day === currentDay;
+  });
+
+  todayLessonsArr.forEach((lesson) => {
+    const lessonStartMinutes = convertTimeToMinutes(lesson.startTime);
+
+    const minutesUntilLesson = lessonStartMinutes - currentMinutes;
+
+    const reminderKey = `${now.toLocaleDateString("en-us")}-${lesson.periodId}`;
+
+    // “If the lesson starts in five minutes AND we haven't sent its reminder, proceed.”
+    if (minutesUntilLesson === 5 && !sentReminders.has(reminderKey)) {
+      if (getNotificationPermission() === "granted") {
+        const title = "LessonBell";
+        const message = `${lesson.subject} - ${lesson.class} starts in 5 minutes (${lesson.startTime})`;
+
+        showNotification(title, message);
+
+        sentReminders.add(reminderKey);
+      }
+    }
+  });
 }
