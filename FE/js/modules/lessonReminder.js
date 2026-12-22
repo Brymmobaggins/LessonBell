@@ -4,6 +4,7 @@ import { getWeeklyLessons } from "../services/storage.js";
 import { convertTimeToMinutes } from "../utils.js";
 
 const sentReminders = new Set();
+let reminderInterval = null;
 
 export function isNotificationSupported() {
   return "Notification" in window;
@@ -52,33 +53,30 @@ export function showNotification(title, message) {
 
 const testNotificationBtn = document.getElementById("testNotificationBtn");
 
-testNotificationBtn.addEventListener("click", async () => {
-  const permission = await requestNotificationPermission();
+if (testNotificationBtn) {
+  testNotificationBtn.addEventListener("click", async () => {
+    const permission = await requestNotificationPermission();
 
-  console.log("Permission status:", permission);
 
-  if (permission === "granted") {
-    showNotification(
-      "LessonBell",
-      "Notifications are working! You'll receive reminders before your scheduled lessons while LessonBell's reminder checker is running",
-    );
-  }
-});
+    if (permission === "granted") {
+      showNotification(
+        "LessonBell",
+        "Notifications are working! You'll receive reminders before your scheduled lessons while LessonBell's reminder checker is running",
+      );
+    }
+  });
+}
 
 export function checkLessonReminders() {
   const weeklyLessonsArr = getWeeklyLessons();
 
   const now = new Date();
 
-  // const currentDay = now.toLocaleDateString("en-us", {
-  //   weekday: "long",
-  // });
+  const currentDay = now.toLocaleDateString("en-us", {
+    weekday: "long",
+  });
 
-  const currentDay = "Monday";
-
-  // const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  // const currentDay = "Monday";
-  const currentMinutes = convertTimeToMinutes("07:55 AM");
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
   const todayLessonsArr = weeklyLessonsArr.filter((lesson) => {
     return lesson.day === currentDay;
@@ -103,4 +101,14 @@ export function checkLessonReminders() {
       }
     }
   });
+}
+
+export function startReminderTimer() {
+  if (reminderInterval !== null) return;
+
+  checkLessonReminders();
+
+  reminderInterval = setInterval(() => {
+    checkLessonReminders();
+  }, 30000);
 }
