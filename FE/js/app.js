@@ -9,15 +9,31 @@ import { initializeDashboard } from "./modules/dashboard.js";
 import { initializeMobileTimetable } from "./modules/mobileTimetable.js";
 import { initializeTimetableConfiguration } from "./modules/timetableConfig.js";
 
-import { getNotificationPermission, startReminderTimer } from "./modules/lessonReminder.js";
+import { checkLessonReminders, startReminderTimer } from "./modules/lessonReminder.js";
+
+// import { registerServiceWorker } from "./sw.js";
+
+async function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+
+  try {
+    const registration = await navigator.serviceWorker.register("./sw.js")
 
 
-console.log("Notification supported:", getNotificationPermission());
+  } catch (error) {
+    console.error("service worker", error);
+  }
+}
+
+
+registerServiceWorker()
 
 showScreen("splashScreen");
+
 initializeSplashScreen();
 
 initializeOnboarding();
+
 initializeTeacherProfile();
 
 initializeTimetable();
@@ -26,7 +42,8 @@ initializeDashboard();
 
 initializeMobileTimetable();
 
-initializeTimetableConfiguration()
+initializeTimetableConfiguration();
 
-startReminderTimer()
+startReminderTimer();
 
+checkLessonReminders()

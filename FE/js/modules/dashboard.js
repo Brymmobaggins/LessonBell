@@ -9,7 +9,7 @@ let dashboardUpdateInterval = null;
 export function startDashboardUpdates() {
   if (dashboardUpdateInterval !== null) return;
 
-  console.log("Dashboard timer started");
+
   dashboardUpdateInterval = setInterval(() => {
     renderDashboardStats();
 
@@ -23,7 +23,6 @@ export function startDashboardUpdates() {
 export function stopDashboardUpdates() {
   clearInterval(dashboardUpdateInterval);
   dashboardUpdateInterval = null;
-  console.log("Dashboard timer stopped");
 }
 
 export function displayTeacherDashboard() {
