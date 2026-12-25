@@ -1,9 +1,13 @@
 /** @format */
 
-import { getWeeklyLessons, saveSentReminders, getSentReminders } from "../services/storage.js";
+import {
+  getWeeklyLessons,
+  saveSentReminders,
+  cleanupSentReminders,
+} from "../services/storage.js";
 import { convertTimeToMinutes } from "../utils.js";
 
-const sentReminders =  getSentReminders();
+const sentReminders = cleanupSentReminders();
 
 let reminderInterval = null;
 
@@ -105,14 +109,12 @@ async function checkLessonReminders() {
     const todayLessonsArr = weeklyLessonsArr.filter((lesson) => {
       return lesson.day === currentDay;
     });
-    
 
     for (const lesson of todayLessonsArr) {
       const lessonStartMinutes = convertTimeToMinutes(lesson.startTime);
 
       const minutesUntilLesson = lessonStartMinutes - currentMinutes;
 
-     
       const reminderKey = `${now.toLocaleDateString("en-US")}-${lesson.periodId}`;
 
       // “If the lesson starts in five minutes AND we haven't sent its reminder, proceed.”
@@ -126,7 +128,7 @@ async function checkLessonReminders() {
 
           sentReminders.add(reminderKey);
 
-          saveSentReminders(sentReminders)
+          saveSentReminders(sentReminders);
         }
       }
     }

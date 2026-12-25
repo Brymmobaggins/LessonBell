@@ -88,24 +88,36 @@ function getSentReminders() {
 
     if (Array.isArray(parsedReminders)) {
       return new Set(parsedReminders);
-
     } else {
-      
       return new Set();
     }
   } catch (error) {
-
     return new Set();
   }
-
-
 }
 
+function cleanupSentReminders() {
+  const currentDate = new Date();
 
+  const todayDateString = currentDate.toLocaleDateString("en-US");
+
+  const savedReminders = [...getSentReminders()];
+
+  const todaysReminders = savedReminders.filter((reminderKey) =>
+    reminderKey.startsWith(`${todayDateString}-`)
+  );
+
+  const cleanedReminders = new Set(todaysReminders);
+
+  saveSentReminders(cleanedReminders);
+
+  return cleanedReminders;
+}
 
 export {
   saveSentReminders,
   getSentReminders,
+  cleanupSentReminders,
   saveTeacherClasses,
   getTeacherClasses,
   saveWeeklyLessons,
