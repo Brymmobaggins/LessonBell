@@ -3,15 +3,16 @@
 // function get save teacher info and anothe to retrives it
 
 const TEACHER_STORAGE_KEY = "lesson_bell_teacher_profile";
+const SENT_REMINDERS_STORAGE_KEY = "lesson_bell_sent_reminders";
 const WEEKLY_STORAGE_KEY = "lesson_bell_weekly_lessons";
 const TEACHER_CLASSES_STORAGE_KEY = "lesson_bell_teacher_classes";
 
 // Saves updated timetable lessons
-export function saveWeeklyLessons(weeklyLessons) {
+function saveWeeklyLessons(weeklyLessons) {
   localStorage.setItem(WEEKLY_STORAGE_KEY, JSON.stringify(weeklyLessons));
 }
 // Retrieves timetable lesson
-export function getWeeklyLessons() {
+function getWeeklyLessons() {
   const savedWeeklyLessons = localStorage.getItem(WEEKLY_STORAGE_KEY);
 
   if (!savedWeeklyLessons) {
@@ -24,11 +25,11 @@ export function getWeeklyLessons() {
   }
 }
 
-export function saveTeacherProfile(teacherProfile) {
+function saveTeacherProfile(teacherProfile) {
   localStorage.setItem(TEACHER_STORAGE_KEY, JSON.stringify(teacherProfile));
 }
 
-export function getTeacherProfile() {
+function getTeacherProfile() {
   const savedTeacherProfile = localStorage.getItem(TEACHER_STORAGE_KEY);
 
   if (!savedTeacherProfile) {
@@ -42,7 +43,7 @@ export function getTeacherProfile() {
 }
 
 // Saves updated class names
-export function saveTeacherClasses(teacherClasses) {
+function saveTeacherClasses(teacherClasses) {
   localStorage.setItem(
     TEACHER_CLASSES_STORAGE_KEY,
     JSON.stringify(teacherClasses),
@@ -50,7 +51,7 @@ export function saveTeacherClasses(teacherClasses) {
 }
 
 // Retrieves saved class names
-export function getTeacherClasses() {
+function getTeacherClasses() {
   const savedTeacherClasses = localStorage.getItem(TEACHER_CLASSES_STORAGE_KEY);
 
   if (!savedTeacherClasses) {
@@ -65,3 +66,50 @@ export function getTeacherClasses() {
     return [];
   }
 }
+
+function saveSentReminders(sentReminders) {
+  const sentRemindersArr = [...sentReminders];
+
+  localStorage.setItem(
+    SENT_REMINDERS_STORAGE_KEY,
+    JSON.stringify(sentRemindersArr),
+  );
+}
+
+function getSentReminders() {
+  const savedSentReminders = localStorage.getItem(SENT_REMINDERS_STORAGE_KEY);
+
+  if (!savedSentReminders) {
+    return new Set();
+  }
+
+  try {
+    const parsedReminders = JSON.parse(savedSentReminders);
+
+    if (Array.isArray(parsedReminders)) {
+      return new Set(parsedReminders);
+
+    } else {
+      
+      return new Set();
+    }
+  } catch (error) {
+
+    return new Set();
+  }
+
+
+}
+
+
+
+export {
+  saveSentReminders,
+  getSentReminders,
+  saveTeacherClasses,
+  getTeacherClasses,
+  saveWeeklyLessons,
+  getWeeklyLessons,
+  saveTeacherProfile,
+  getTeacherProfile,
+};

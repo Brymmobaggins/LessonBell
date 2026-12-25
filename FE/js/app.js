@@ -19,16 +19,15 @@ async function registerServiceWorker() {
   try {
     const registration = await navigator.serviceWorker.register("./sw.js")
 
-
   } catch (error) {
     console.error("service worker", error);
   }
 }
 
+showScreen("splashScreen");
 
 registerServiceWorker()
 
-showScreen("splashScreen");
 
 initializeSplashScreen();
 

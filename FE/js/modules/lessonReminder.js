@@ -1,10 +1,12 @@
 /** @format */
 
-import { getWeeklyLessons } from "../services/storage.js";
+import { getWeeklyLessons, saveSentReminders, getSentReminders } from "../services/storage.js";
 import { convertTimeToMinutes } from "../utils.js";
 
-const sentReminders = new Set();
+const sentReminders =  getSentReminders();
+
 let reminderInterval = null;
+
 let isCheckingReminders = false;
 
 function isNotificationSupported() {
@@ -58,25 +60,32 @@ async function enableNotifications() {
   return permission;
 }
 
-const testNotificationBtn = document.getElementById("testNotificationBtn");
+const notificationBtnText = document.getElementById("notificationBtnText");
+const enableNotificationBtn = document.getElementById("enableNotificationBtn");
 
-if (testNotificationBtn) {
-  testNotificationBtn.addEventListener("click", async () => {
+if (enableNotificationBtn) {
+  enableNotificationBtn.addEventListener("click", async () => {
     const permission = await requestNotificationPermission();
 
     if (permission === "granted") {
-      showNotification(
-        "LessonBell",
-        "Notifications are working! You'll receive reminders before your scheduled lessons while LessonBell's reminder checker is running",
+      await showNotification(
+        "LessonBell - Notification",
+        "LessonBell will remind you 5 minutes before your scheduled lessons while the app is running.",
       );
+
+      notificationBtnText.textContent = "Notifications Enabled";
+      enableNotificationBtn.disabled = true;
     }
-    enableNotifications();
   });
+
+  if (getNotificationPermission() === "granted") {
+    notificationBtnText.textContent = "Notifications Enabled";
+    enableNotificationBtn.disabled = true;
+  }
 }
 
 async function checkLessonReminders() {
   if (isCheckingReminders) {
-   
     return;
   }
 
@@ -96,38 +105,45 @@ async function checkLessonReminders() {
     const todayLessonsArr = weeklyLessonsArr.filter((lesson) => {
       return lesson.day === currentDay;
     });
+    
 
     for (const lesson of todayLessonsArr) {
       const lessonStartMinutes = convertTimeToMinutes(lesson.startTime);
 
       const minutesUntilLesson = lessonStartMinutes - currentMinutes;
 
+     
       const reminderKey = `${now.toLocaleDateString("en-US")}-${lesson.periodId}`;
 
       // “If the lesson starts in five minutes AND we haven't sent its reminder, proceed.”
       if (minutesUntilLesson === 5 && !sentReminders.has(reminderKey)) {
         if (getNotificationPermission() === "granted") {
-          const title = "LessonBell";
+          const title = "LessonBell - Upcoming Lessson";
+
           const message = `${lesson.subject} - ${lesson.class} starts in 5 minutes (${lesson.startTime})`;
 
           await showNotification(title, message);
 
           sentReminders.add(reminderKey);
+
+          saveSentReminders(sentReminders)
         }
       }
     }
   } finally {
     isCheckingReminders = false;
-
   }
 }
 
 function startReminderTimer() {
   if (reminderInterval !== null) return;
 
+  console.log("Reminder timer started");
+
   checkLessonReminders().catch(console.error);
 
   reminderInterval = setInterval(() => {
+    console.log("Checking lesson reminders...");
     checkLessonReminders().catch(console.error);
   }, 30000);
 }

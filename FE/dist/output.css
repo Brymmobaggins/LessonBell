@@ -255,7 +255,7 @@
   .z-50 {
     z-index: 50;
   }
-  .z-\[60\] {
+  .z-60 {
     z-index: 60;
   }
   .mx-auto {
@@ -387,11 +387,11 @@
   .min-w-0 {
     min-width: 0px;
   }
+  .min-w-352\.5 {
+    min-width: calc(var(--spacing) * 352.5);
+  }
   .min-w-\[90px\] {
     min-width: 90px;
-  }
-  .min-w-\[1410px\] {
-    min-width: 1410px;
   }
   .flex-1 {
     flex: 1;
@@ -463,6 +463,11 @@
     margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
   }
+  :where(.space-x-2 > :not(:last-child)) {
+    --tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse)));
+  }
   :where(.space-x-4 > :not(:last-child)) {
     --tw-space-x-reverse: 0;
     margin-inline-start: calc(calc(var(--spacing) * 4) * var(--tw-space-x-reverse));
@@ -506,9 +511,6 @@
   .border-dashed {
     --tw-border-style: dashed;
     border-style: dashed;
-  }
-  .border-gray-100 {
-    border-color: var(--color-gray-100);
   }
   .border-gray-200 {
     border-color: var(--color-gray-200);
@@ -820,6 +822,17 @@
   .focus-visible\:outline-gray-800:focus-visible {
     outline-color: var(--color-gray-800);
   }
+  @media (hover: hover) {
+    .enabled\:hover\:bg-gray-700:enabled:hover {
+      background-color: var(--color-gray-700);
+    }
+  }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:opacity-50:disabled {
+    opacity: 50%;
+  }
   @media (width >= 40rem) {
     .sm\:text-4xl {
       font-size: var(--text-4xl);
@@ -844,6 +857,20 @@
     }
     .md\:hidden {
       display: none;
+    }
+    .md\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+    .lg\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
     }
   }
 }

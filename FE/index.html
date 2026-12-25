@@ -239,9 +239,14 @@
                 ></strong>
               </p>
             </div>
-            <div class="">
-              <button type="button" class="text-gray-600 text-sm px-2 py-3 border border-gray-100" id="testNotificationBtn">
-               Enable Notification
+            <div>
+              <button
+                type="button"
+                class="flex items-center space-x-2 px-2 py-1.5 bg-gray-800 enabled:hover:bg-gray-700 cursor-pointer text-white font-medium rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                id="enableNotificationBtn"
+              >
+                <i class="fa-solid fa-bell text-xs lg:text-lg text-white"></i>
+                <span class="text-xs md:text-sm lg:text-base" id="notificationBtnText">Enable Notifications</span>
               </button>
             </div>
           </header>
@@ -306,7 +311,7 @@
           <button
             type="button"
             id="viewTimetableBtn"
-            class="mt-8 w-full rounded-xl bg-gray-800 px-6 py-4 text-white hover:bg-gray-700 font-semibold text-sm sm:text-base cursor-pointer"
+            class="mt-8 w-full rounded bg-gray-800 px-6 py-4 text-white hover:bg-gray-700 font-semibold text-sm sm:text-base cursor-pointer"
           >
             View Weekly Timetable
           </button>
@@ -333,10 +338,9 @@
             <button
               type="button"
               id="addLessonBtn"
-              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gray-800 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-700 cursor-pointer"
+              class="inline-flex shrink-0 items-center gap-2 rounded-sm bg-gray-800 px-2 py-1.5 text-sm font-medium text-white transition-colors hover:bg-gray-700 cursor-pointer"
             >
-              <span aria-hidden="true">+</span>
-              Add Lesson
+              <span aria-hidden="true">+</span>Add Lesson
             </button>
           </header>
 
@@ -354,9 +358,7 @@
                 />
               </span>
 
-              <h2 class="mt-2 text-lg font-medium">
-                Your timetable is empty
-              </h2>
+              <h2 class="mt-2 text-lg font-medium">Your timetable is empty</h2>
 
               <p class="mt-2 text-xs sm:text-base leading-6 text-gray-600">
                 Add your teaching periods to start receiving lesson reminders.
@@ -376,7 +378,7 @@
               aria-label="Weekly timetable. Scroll horizontally to view all periods."
             >
               <table
-                class="w-full min-w-[1410px] table-fixed border-collapse text-xs sm:text-sm"
+                class="w-full min-w-352.5 table-fixed border-collapse text-xs sm:text-sm"
               >
                 <thead id="weeklyTimetableHeader"></thead>
                 <tbody id="weeklyTimetableBody"></tbody>
@@ -563,8 +565,8 @@
                         <strong
                           id="deleteClassName"
                           class="text-gray-800"
-                        ></strong
-                        > ?
+                        ></strong>
+                        ?
                       </p>
 
                       <p class="text-xs sm:text-sm text-gray-600">
@@ -741,7 +743,7 @@
               <!-- Unsaved Changes Confirmation -->
               <div
                 id="unsavedChangesModal"
-                class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 p-4"
+                class="fixed inset-0 z-60 hidden items-center justify-center bg-black/60 p-4"
               >
                 <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
                   <!-- <div
