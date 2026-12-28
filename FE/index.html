@@ -35,12 +35,12 @@
 
           <div
             id="loadingBar"
-            class="mt-52 h-3 bg-gray-500 w-40 rounded-full"
+            class="mt-52 h-3 bg-green-800 w-40 rounded-full"
           ></div>
 
           <div
             id="loadingText"
-            class="mt-3 text-base sm:text-sm tracking-widest"
+            class="mt-3 text-base sm:text-sm tracking-widest text-gray-600"
           >
             loading ...0%
           </div>
@@ -210,6 +210,75 @@
         id="teacherDashboardScreen"
         class="hidden min-h-screen flex-col px-6 py-10"
       >
+        <!-- Custom Lesson Notification -->
+        <div
+          id="lessonNotificationContainer"
+          class="fixed top-5 right-5 z-50 w-full max-w-sm px-3 sm:px-0 pointer-events-none"
+        >
+          <div
+            id="lessonNotificationCard"
+            class="hidden pointer-events-auto rounded bg-gray-700 text-white shadow-2xl border border-gray-700 p-5 opacity0 translate-x-8 transition-all duration-300 ease-out"
+          >
+            <!-- Notification Header -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="bg-white rounded-lg p-1">
+                  <i class="fa-solid fa-bell text-black text-lg"></i>
+                </div>
+
+                <div>
+                  <p
+                    class="text-xs font-semibold tracking-widest text-gray-300"
+                  >
+                    LESSONBELL
+                  </p>
+                  <p class="text-xs text-gray-400">UPCOMING LESSON</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                id="closeLessonNotificationBtn"
+                class="text-gray-400 hover:text-white cursor-pointer"
+                aria-label="Close notification"
+              >
+                <i class="fa-solid fa-xmark text-lg"></i>
+              </button>
+            </div>
+
+            <!-- Notification Content -->
+            <div class="mt-5 border-t border-gray-700 pt-4">
+              <h3
+                id="lessonNotificationSubject"
+                class="text-xl font-semibold"
+              ></h3>
+
+              <p
+                id="lessonNotificationClass"
+                class="mt-1 text-sm text-gray-300"
+              ></p>
+
+              <div class="mt-4 flex items-center gap-2">
+                <i class="fa-regular fa-clock text-gray-300"></i>
+
+                <p id="lessonNotificationTime" class="text-sm font-medium"></p>
+              </div>
+
+              <p class="mt-2 text-xs text-gray-400">
+                Your lesson is starting soon. Get ready!
+              </p>
+            </div>
+
+            <!-- Action Button -->
+            <button
+              type="button"
+              id="lessonNotificationActionBtn"
+              class="mt-5 w-full rounded-lg bg-white py-2 text-sm font-semibold text-black hover:bg-gray-200 cursor-pointer transition"
+            >
+              View Timetable
+            </button>
+          </div>
+        </div>
         <div class="mx-auto w-full max-w-5xl">
           <!-- Dashboard Header -->
           <header class="flex items-center justify-between">
@@ -246,7 +315,11 @@
                 id="enableNotificationBtn"
               >
                 <i class="fa-solid fa-bell text-xs lg:text-lg text-white"></i>
-                <span class="text-xs md:text-sm lg:text-base" id="notificationBtnText">Enable Notifications</span>
+                <span
+                  class="text-xs md:text-sm lg:text-base"
+                  id="notificationBtnText"
+                  >Enable Notifications</span
+                >
               </button>
             </div>
           </header>
@@ -256,23 +329,23 @@
 
           <!-- Dashboard Statistics -->
           <div class="mt-8 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl border border-gray-200 p-3">
+            <div class="rounded-lg border border-gray-200 p-3">
               <p class="text-sm text-gray-600">Today's Lessons</p>
-              <h2 id="todayLessonCount" class="mt-3 text-3xl font-semibold">
+              <h2 id="todayLessonCount" class="mt-1 text-3xl font-semibold">
                 0
               </h2>
             </div>
 
-            <div class="rounded-2xl border border-gray-200 p-2">
-              <p class="text-sm text-gray-600">Weekly Lessons</p>
-              <h2 id="weeklyLessonCount" class="mt-3 text-3xl font-semibold">
+            <div class="rounded-lg border border-gray-200 p-2">
+              <p class="rounded-lg text-gray-600">Weekly Lessons</p>
+              <h2 id="weeklyLessonCount" class="mt-1 text-3xl font-semibold">
                 0
               </h2>
             </div>
           </div>
 
           <!-- Next Lesson -->
-          <div class="mt-8 rounded-2xl border border-gray-200 p-4">
+          <div class="mt-8 rounded-lg border border-gray-200 p-4">
             <h2 class="text-base sm:text-lg text-medium">Your Next Lesson</h2>
 
             <div id="nextLessonContent" class="mt-5">
