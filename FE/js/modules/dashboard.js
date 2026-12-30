@@ -9,7 +9,7 @@ let dashboardUpdateInterval = null;
 export function startDashboardUpdates() {
   if (dashboardUpdateInterval !== null) return;
 
-  console.log("Dashboard timer started");
+
   dashboardUpdateInterval = setInterval(() => {
     renderDashboardStats();
 
@@ -23,7 +23,6 @@ export function startDashboardUpdates() {
 export function stopDashboardUpdates() {
   clearInterval(dashboardUpdateInterval);
   dashboardUpdateInterval = null;
-  console.log("Dashboard timer stopped");
 }
 
 export function displayTeacherDashboard() {
@@ -41,9 +40,9 @@ export function displayTeacherDashboard() {
   teacherName.textContent = `Hi, ${teacherProfile.name.toUpperCase()}`;
   schoolName.textContent = teacherProfile.school;
 
-  teacherSubject.textContent = teacherProfile.subject
-    // ? `${teacherProfile.subject} Teacher`
-    // : "Teacher";
+  teacherSubject.textContent = teacherProfile.subject;
+  // ? `${teacherProfile.subject} Teacher`
+  // : "Teacher";
 
   currentDate.textContent = new Date().toLocaleDateString("en-NG", {
     weekday: "long",
@@ -52,7 +51,7 @@ export function displayTeacherDashboard() {
     year: "numeric",
   });
 
-  renderDashboardStats();  
+  renderDashboardStats();
 
   renderNextLesson();
 
@@ -248,3 +247,4 @@ document.addEventListener("screenchange", (event) => {
     stopDashboardUpdates();
   }
 });
+

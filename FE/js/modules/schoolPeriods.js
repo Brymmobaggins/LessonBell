@@ -81,15 +81,16 @@ export const schoolPeriods = [
     type: "lesson",
   },
 
-  {
-    id: 11,
-    label: "Period 11",
-    startTime: "02:50 PM",
-    endTime: "03:30 PM",
-    type: "lesson",
-  },
+{
+  id: 11,
+  label: "Period 11",
+  startTime: "02:50 PM",
+  endTime: "03:30 PM",
+  type: "lesson",
+},,
 
 ];
+
 export const teachingPeriods = schoolPeriods.filter((period) => {
   return period.type === "lesson";
 });

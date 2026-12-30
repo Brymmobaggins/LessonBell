@@ -7,8 +7,6 @@
   --color-charcoal: #202522;
 }
 
-
-
 .material-symbols-outlined {
   font-variation-settings: 'wght' 300, 'FILL' 0; 
 }
@@ -17,3 +15,13 @@
 .icon-filled {
   font-variation-settings: 'FILL' 1;
 }
+
+
+/* Element	Colour
+Main background	#171717
+Secondary background	#262626
+Text	#FFFFFF
+Secondary text	#D4D4D4
+Borders	#444444
+Button background	#FFFFFF
+Button text */

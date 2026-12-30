@@ -1,0 +1,25 @@
+{
+  "name": "LessonBell - Teacher Reminder",
+  "short_name": "LessonBell",
+  "description": "A timetable and lesson reminder app for teachers.",
+  "icons": [
+    {
+      "src": "/icons/icon-512.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+
+    {
+      "src": "/icons/icon-192.jpg",
+      "type": "image/jpeg",
+      "sizes": "192x192",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717"
+}
