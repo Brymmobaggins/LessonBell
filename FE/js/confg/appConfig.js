@@ -1,6 +1,6 @@
 
 
 
-export const APP_VERSION = "v0.9.0";
+export const APP_VERSION = "v1.0.0";
 
 const appVersionElement = document.getElementById("appVersion");
