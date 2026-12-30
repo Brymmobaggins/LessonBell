@@ -1,5 +1,5 @@
 /** @format */
-const CACHE_NAME = "lessonBell-cache-v1";
+const CACHE_NAME = "lessonBell-cache-v2";
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
